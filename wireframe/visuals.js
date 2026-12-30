@@ -19,66 +19,31 @@ const symbols = {
 function icon(name,size=17) {
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${symbols[name]}"/></svg>`
 }
-const wordmark = `<svg width="86" height="29" viewBox="0 0 92 30" fill="currentColor" aria-hidden="true">
-  <path d="M7 1H17L12 21H26L24 29H0ZM32 1H42L37 21H47L52 1H62L56 25L51 29H30L27 25ZM64 1H75L78 9L85 1H92L81 15L87 29H76L73 21L66 29H56L70 14Z"/>
-</svg>`
-const palettes = ['#ffce55','#8c9dff','#61d5bb','#ef8466','#d194ef','#89b7f9','#eb99bc','#cad477','#47ccd7','#e7b696']
-function avatar(id) {
-  const c=palettes[id%palettes.length]
-  const forms=[
-    'M2 3h2v2h2V3h4v2h2V3h2v6h-2v3h-2v2H6v-2H4V9H2Z',
-    'M2 2h2v2h2v1h4V4h2V2h2v10h-3v2H5v-2H2Z',
-    'M2 6h2V4h2V2h4v2h2v2h2v7h-3v-2H5v2H2Z',
-    'M1 4h3v2h2V3h4v3h2V4h3v5h-2v3h-2v2H5v-2H3V9H1Z',
-    'M2 5h2V3h8v2h2v6h-2v2h-2v-2H6v2H4v-2H2Z'
-  ]
-  return `<svg class="avatar" style="background:${c}20" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="${c}" d="${forms[id%5]}"/><path fill="#12161b" d="M4 7h8v3H9v2H7v-2H4Z"/><path fill="white" d="M5 8h2v1H5Zm4 0h2v1H9Z"/></svg>`
-}
-// Small schematic territory thumbnails for sample match rows.
-const land = [
- 'M0 0H16L15 5 9 7 13 12 8 16 11 18 18 15 17 10 22 6 23 0H32L29 5 32 9 36 4 39 0H56V32H43L46 26 39 23 35 27 31 19 29 22 31 27 25 24 20 27 15 32H0Z',
- 'M0 0H56V9L50 13 46 10 43 15 47 19 44 23 35 20 29 25 33 28 30 32H21L24 23 19 16 23 15 29 18 34 14 27 11 25 5 17 4 13 13 7 15 0 9Z',
- 'M0 0H28L31 5 27 8 33 10 32 15 39 18 34 23 35 32H0ZM44 2L49 7 42 12 45 18 39 13Z M43 26L50 17 55 18 51 28Z',
- 'M0 0H13L9 5 14 8 9 16 3 16 0 21ZM23 0H56V32H48L45 26 49 21 41 23 34 20 30 26 24 23 30 17 26 12 30 8Z M16 16l4-9 4 3-2 9Z',
- 'M7 8L20 2 33 4 38 1 48 7 43 14 53 18 46 24 35 23 29 30 19 27 20 21 8 22 3 17 10 13Z'
+// Both crops display the supplied crest. Keep the original PNG intact.
+const emblem='<span class="crest" aria-hidden="true"><img src="assets/lux.png" alt=""></span>'
+const wordmark='<span class="wordmark" aria-hidden="true"><img src="assets/lux.png" alt=""></span>'
+// Individual colours and devices distinguish the fictional players at table size.
+const pennants=[
+ ['#263953','#bfcfe7','M23 6A13 13 0 1 0 32 27A15 15 0 0 1 23 6M28 11l2 3 4 1-4 2-2 4-2-4-4-2 4-1Z'],
+ ['#205147','#93d5bd','M0 27 20 9 40 27V35L20 17 0 35ZM0 42 20 24 40 42Z'],
+ ['#824128','#ffcc89','M20 3 23 14 32 9 27 18 38 21 27 24 32 33 23 28 20 39 17 28 8 33 13 24 2 21 13 18 8 9 17 14Z'],
+ ['#483955','#d9c1df','M9 9h5v5h4V9h4v5h4V9h5v10l-4 3v6l3 3H10l3-3v-6l-4-3Z'],
+ ['#59452a','#efd4a2','M2 28 11 12 16 17 22 6 38 28ZM15 21 22 13 27 21 22 18Z'],
+ ['#334d62','#abd6ed','M-5 20Q4 10 14 17T35 15L45 9V15Q33 30 15 23T-5 27ZM-5 33Q4 23 14 30T35 28L45 22V28Q33 43 15 36T-5 40Z'],
+ ['#253c70','#b7d9ff','M20 0H40V20H20V43H0V20H20Z'],
+ ['#4c544e','#e2e0cc','M25 4 9 23H18L15 37 32 16H23Z'],
+ ['#78362d','#ffc2a4','M19 3Q25 14 13 18L11 13Q2 34 21 35Q40 31 24 11L23 16Z'],
+ ['#554063','#d7bde9','M4 10H34L29 16H10ZM9 20H29L24 26H14ZM15 29H24L20 35Z']
 ]
-function mapThumb(id) {
-  const tiles=['#928859','#5e9571','#73948a','#7d8fa4','#a48c73']
-  const x=12+(id*7)%26
-  return `<svg viewBox="0 0 56 32" class="map" aria-hidden="true">
-  <rect width="56" height="32" fill="#263f55"/><path d="${land[id%5]}" fill="${tiles[id%5]}" stroke="#aec1a7" stroke-width=".7"/>
-  <path d="M${x} 6l6 3-1 5 4 2-5 5-5-1-4 6-4-6 5-4-2-6Z" fill="#374f44" opacity=".72"/>
-  <path d="M0 12h56M0 24h56M14 0v32M28 0v32M42 0v32" stroke="#fff" stroke-opacity=".13" stroke-width=".5"/>
-  </svg>`
+function avatar(id) {
+  const [field,device,path]=pennants[id]
+  return `<svg class="avatar" viewBox="0 0 40 44" aria-hidden="true"><rect width="40" height="44" fill="${field}"/><path fill="${device}" fill-rule="evenodd" d="${path}"/></svg>`
 }
-// Original pixel landscape used only to reserve an event artwork slot.
+const charts=['europe','world','east-asia','mediterranean','iceland']
+function mapThumb(id) {
+  return `<img class="map" alt="" src="assets/${charts[id]}.svg" loading="lazy">`
+}
+const eventLogo=`<span class="event-logo" aria-hidden="true">${emblem}${wordmark}</span>`
 function landscape(){
-  let seed=431
-  const rand=()=>((seed=seed*16807%2147483647)/2147483647)
-  let art='<rect width="240" height="72" fill="#efb343"/><circle cx="167" cy="32" r="24" fill="#ffe796"/>'
-  for(let n=0;n<32;n++){
-    art+=`<rect x="${Math.floor(rand()*240)}" y="${Math.floor(rand()*32)}" width="${Math.floor(rand()*23)+2}" height="${n%4?1:2}" fill="#ffe294" opacity=".55"/>`
-  }
-  const layers=[
-    [38,31,34,28,39,34,31,40,27,16,25,33,38,23,34,25,15],
-    [49,42,46,33,24,37,41,43,36,44,41,45,32,37,25,31,26],
-    [49,48,37,44,40,45,52,49,55,53,47,51,46,45,37,30,37],
-    [44,48,52,50,56,55,58,60,62,60,58,55,51,47,34,36,39],
-    [47,50,58,61,60,63,66,69,68,65,63,60,60,55,49,47,43]
-  ]
-  layers.forEach((heights,k)=>{
-    let ridge=''
-    for(let x=0;x<240;x++){
-      const i=Math.floor(x/15)
-      let y=Math.round(heights[i]+(heights[i+1]-heights[i])*(x%15)/15+rand()*3)
-      if(k>=3 && rand()<.36) {
-        const h=Math.floor(rand()*9)+4
-        ridge+=`M${x} ${y-h}v3h-1v3h-1v3h-1v${h}h7v-${h}h-1v-3h-1v-3h-1v-3Z`
-      }
-      ridge+=`M${x} ${y}h1V72h-1Z`
-    }
-    art+=`<path d="${ridge}" fill="${['#ce8733','#a2612e','#6f452b','#42312a','#191d21'][k]}"/>`
-  })
-  art+='<path fill="#171b20" d="M197 52V13h2v1h10v2h10v11h-9v-2h-11v28ZM185 51h5V36h4v2h5v-2h4v2h4v-2h4v10h7v12h-33Z"/>'
-  return `<svg class="landscape" viewBox="0 0 240 72" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">${art}</svg>`
+  return `<span class="event-art"><img class="landscape" src="assets/iceland.svg" loading="lazy" alt="">${eventLogo}</span>`
 }

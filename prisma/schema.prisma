@@ -1,0 +1,196 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// SQL checks and temporal exclusion constraints live in the migration.
+model Clan {
+  id          String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug        String                @unique
+  displayName String                @map("display_name")
+  tags        ClanTag[]
+  rankings    ClanRankObservation[]
+
+  @@map("clan")
+}
+
+model ClanTag {
+  id        String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  clanId    String     @map("clan_id") @db.Uuid
+  tag       String
+  validFrom DateTime   @map("valid_from") @db.Timestamptz(3)
+  validTo   DateTime?  @map("valid_to") @db.Timestamptz(3)
+  clan      Clan       @relation(fields: [clanId], references: [id])
+  days      ClanDay[]
+  sides     ClanGame[]
+
+  @@index([clanId, validFrom])
+  @@map("clan_tag")
+}
+
+// Internal provenance for local entries and eventual imports. No payloads or tokens.
+model SyncRun {
+  id              String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  source          String
+  scope           String
+  startedAt       DateTime              @default(now()) @map("started_at") @db.Timestamptz(3)
+  endedAt         DateTime?             @map("ended_at") @db.Timestamptz(3)
+  status          String                @default("running")
+  rowCount        Int                   @default(0) @map("row_count")
+  errorCode       String?               @map("error_code")
+  contractVersion String                @map("contract_version")
+  windows         SyncWindow[]
+  days            ClanDay[]
+  rankings        ClanRankObservation[]
+  games           Game[]
+  sides           ClanGame[]
+  results         PlayerGame[]
+  ratings         RatingObservation[]
+
+  @@unique([id, source])
+  @@index([source, startedAt(sort: Desc)])
+  @@map("sync_run")
+}
+
+model SyncWindow {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  stream    String
+  scopeKey  String    @map("scope_key")
+  fromAt    DateTime  @map("from_at") @db.Timestamptz(3)
+  toAt      DateTime  @map("to_at") @db.Timestamptz(3)
+  state     String    @default("pending")
+  checkedAt DateTime? @map("checked_at") @db.Timestamptz(3)
+  revision  Int       @default(1)
+  runId     String    @map("run_id") @db.Uuid
+  run       SyncRun   @relation(fields: [runId], references: [id])
+
+  @@unique([stream, scopeKey, fromAt, toAt])
+  @@index([state, checkedAt])
+  @@map("sync_window")
+}
+
+// Source totals never depend on the number of player results in a lobby.
+model ClanDay {
+  tagId      String   @map("tag_id") @db.Uuid
+  day        DateTime @db.Date
+  games      Int
+  wins       Int
+  losses     Int
+  coverage   String
+  observedAt DateTime @map("observed_at") @db.Timestamptz(3)
+  revision   Int      @default(1)
+  runId      String   @map("run_id") @db.Uuid
+  run        SyncRun  @relation(fields: [runId], references: [id])
+  tag        ClanTag  @relation(fields: [tagId], references: [id])
+
+  @@id([tagId, day])
+  @@map("clan_day")
+}
+
+model ClanRankObservation {
+  clanId         String   @map("clan_id") @db.Uuid
+  observedBucket DateTime @map("observed_bucket") @db.Timestamptz(3)
+  rank           Int?
+  weightedValue  Decimal? @map("weighted_value") @db.Decimal(20, 6)
+  runId          String   @map("run_id") @db.Uuid
+  run            SyncRun  @relation(fields: [runId], references: [id])
+  clan           Clan     @relation(fields: [clanId], references: [id])
+
+  @@id([clanId, observedBucket])
+  @@map("clan_rank_observation")
+}
+
+model Game {
+  id              String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  providerGameId  String       @unique @map("provider_game_id")
+  startedAt       DateTime     @map("started_at") @db.Timestamptz(3)
+  endedAt         DateTime?    @map("ended_at") @db.Timestamptz(3)
+  durationSeconds Int?         @map("duration_seconds")
+  map             String?
+  mode            String
+  state           String
+  revision        Int          @default(1)
+  runId           String       @map("run_id") @db.Uuid
+  run             SyncRun      @relation(fields: [runId], references: [id])
+  sides           ClanGame[]
+  results         PlayerGame[]
+
+  @@index([mode, startedAt(sort: Desc)])
+  @@index([startedAt(sort: Desc), id])
+  @@map("game")
+}
+
+model ClanGame {
+  tagId       String  @map("tag_id") @db.Uuid
+  gameId      String  @map("game_id") @db.Uuid
+  sideKey     String  @map("side_key")
+  outcome     String
+  playerCount Int?    @map("player_count")
+  runId       String  @map("run_id") @db.Uuid
+  run         SyncRun @relation(fields: [runId], references: [id])
+  tag         ClanTag @relation(fields: [tagId], references: [id])
+  game        Game    @relation(fields: [gameId], references: [id])
+
+  @@id([tagId, gameId, sideKey])
+  @@index([gameId])
+  @@map("clan_game")
+}
+
+model Player {
+  id          String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicId    String              @unique @map("public_id")
+  displayName String?             @map("display_name")
+  searchName  String?             @map("search_name")
+  refreshedAt DateTime            @default(now()) @map("refreshed_at") @db.Timestamptz(3)
+  results     PlayerGame[]
+  ratings     RatingObservation[]
+
+  @@index([searchName(ops: raw("text_pattern_ops"))])
+  @@map("player")
+}
+
+model PlayerGame {
+  playerId   String   @map("player_id") @db.Uuid
+  gameId     String   @map("game_id") @db.Uuid
+  tagAtPlay  String?  @map("tag_at_play")
+  side       String?
+  result     String
+  observedAt DateTime @map("observed_at") @db.Timestamptz(3)
+  revision   Int      @default(1)
+  runId      String   @map("run_id") @db.Uuid
+  player     Player   @relation(fields: [playerId], references: [id])
+  game       Game     @relation(fields: [gameId], references: [id])
+  run        SyncRun  @relation(fields: [runId], references: [id])
+
+  @@id([playerId, gameId])
+  @@index([gameId, playerId])
+  @@map("player_game")
+}
+
+model RatingObservation {
+  playerId       String   @map("player_id") @db.Uuid
+  ladder         String
+  source         String
+  observedBucket DateTime @map("observed_bucket") @db.Timestamptz(3)
+  elo            Decimal  @db.Decimal(12, 4)
+  peak           Decimal? @db.Decimal(12, 4)
+  rank           Int?
+  runId          String   @map("run_id") @db.Uuid
+  player         Player   @relation(fields: [playerId], references: [id])
+  run            SyncRun  @relation(fields: [runId, source], references: [id, source])
+
+  @@id([playerId, ladder, source, observedBucket])
+  @@index([ladder, source, observedBucket, elo(sort: Desc)])
+  @@map("rating_observation")
+}
+
+model Publication {
+  scope       String   @id
+  revision    Int
+  coveredFrom DateTime @map("covered_from") @db.Timestamptz(3)
+  coveredTo   DateTime @map("covered_to") @db.Timestamptz(3)
+  publishedAt DateTime @default(now()) @map("published_at") @db.Timestamptz(3)
+  ruleVersion String   @map("rule_version")
+
+  @@map("publication")
+}

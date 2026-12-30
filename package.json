@@ -1,0 +1,17 @@
+{
+  "name": "lux",
+  "private": true,
+  "scripts": {
+    "db:setup": "node database/local.mjs setup",
+    "db:start": "node database/local.mjs start",
+    "db:stop": "node database/local.mjs stop",
+    "db:status": "node database/local.mjs status",
+    "db:migrate": "node database/local.mjs migrate",
+    "db:test": "node database/local.mjs test"
+  },
+  "devDependencies": {
+    "@embedded-postgres/windows-x64": "17.12.0-beta.19",
+    "pg": "8.23.1",
+    "prisma": "6.19.3"
+  }
+}

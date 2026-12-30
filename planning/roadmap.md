@@ -46,7 +46,7 @@ Repeat T4 and T5 for each new user journey and stored feature.
 
 **Objective and dependencies.** Establish trusted identity and search. Needs Phase 1 plus approved Discord configuration, staff recovery procedure and privacy policy. The verified player portion also needs LUX identity audience and tested player APIs.
 
-**Scope and components.** Add database sessions, staff step-up, grants and audit, applications, effective membership, linking, opt-in, player history, comparison, personal bests and member boards. Implement deletion reconciliation before the first durable individual import. Prioritise verified Public FFA and Ranked FFA totals, record history, profiles and rankings for launch. Add official Elo only for observed Ranked FFA results. Gate most-improved by comparable observations.
+**Scope and components.** Add database sessions, staff step-up, grants and audit, applications, effective membership, linking, opt-in, player history, comparison, personal bests and member boards. Implement deletion reconciliation before the first durable individual import. Prioritise verified Public FFA and Ranked FFA totals, record history, profiles and rankings for launch. Add secondary 1v1 and 2v2 boards, profile filters and comparisons. Gate each ladder on independently validated results and show official Elo only where observed. Gate most-improved by comparable observations.
 
 **Security and tests.** Exercise every role and ownership boundary, consent, missing email, concurrent link claims, revoked sessions, staff recovery, removal and rejoin, deleted player after restore, gap recovery and identity-safe logs. Verify rank ties and visibility before pagination.
 

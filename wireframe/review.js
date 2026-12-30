@@ -1,10 +1,10 @@
 // This is a private design review aid, separate from simulated clan actions.
 const reviewGroups=[
   ['Statistics and leaderboards',[
-    ['S1','Weekly, monthly and lifetime totals','index'],
+    ['S1','Weekly, monthly and lifetime totals','overview'],
     ['S2','Historical statistics and clan records','archive','records'],
     ['S3','Profiles, Elo, history and personal bests','profile','history'],
-    ['S4','Public and Ranked FFA leaderboards','rankings'],
+    ['S4','FFA, 1v1 and 2v2 leaderboards','rankings'],
     ['S5','Most improved players','improvement'],
     ['S6','Speedrun rankings and record history','speedruns'],
     ['S7','Hall of Fame','fame']]],
@@ -18,7 +18,7 @@ const reviewGroups=[
     ['P7','Bounties for breaking records','bounties'],
     ['P8','Seasonal standings, points and rewards','season','rewards']]],
   ['Community and recruitment',[
-    ['C1','Why join, accomplishments and history','join','heritage'],
+    ['C1','Homepage, recruitment and history','index','join','heritage'],
     ['C2','Applications and recruitment review','apply','staff','roster'],
     ['C3','Role, announcement and notification layouts','settings','moderation'],
     ['C4','News and upcoming activities','clan','events'],
@@ -26,7 +26,7 @@ const reviewGroups=[
     ['C6','Clan fixtures and historical rivalries','fixtures']]],
   ['Technical and quality of life',[
     ['T1','Automatic imports and standings','operations','rankings'],
-    ['T2','Player search and comparisons','players','compare'],
+    ['T2','Player search and comparisons','rankings','compare'],
     ['T3','Charts, trends and personal progress','profile','progress'],
     ['T4','Responsive layout, performance and updates','index','operations'],
     ['T5','Historical storage and recovery','operations']]]

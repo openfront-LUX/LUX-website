@@ -1,10 +1,14 @@
 # LUX | Architecture for review
 
-**26 December 2026 · Proposed only · Approval required before implementation**
+**28 December 2026 · Proposed only · Approval required before implementation**
 
 Build one statistics site for one clan. The first useful release should answer three questions within a few seconds. How did LUX do this week? Which results counted? How do I join? Add personal competition once LUX can reliably prove who played.
 
-**LUX focuses on Free For All (FFA).** Public FFA and Ranked FFA are the primary competitive views. Leave 1v1 and 2v2 out of the current scope, including imports, rankings, events, scoring and rewards. Keep speedruns, wider clan team reporting and clan-versus-clan competitions.
+**LUX focuses on Free For All (FFA).** Public FFA and Ranked FFA are the primary competitive views. Support 1v1 and 2v2 as secondary ranked modes. Give each its own results, standings, Elo and player comparisons. Never pool ladder ratings. Keep speedruns, wider clan team reporting and clan-versus-clan competitions.
+
+[Open the offline prototype](wireframe/index.html) · [Statistics overview](wireframe/overview.html) · [Feature review](wireframe/review.html)
+
+The wireframe uses a fictional snapshot from 20 December 2026. The 12 local pages include nine visitor pages, one member preview, one staff preview and a feature review tool. The preview includes no live account, game or Discord connections. A domain is unnecessary until hosting, callback and identity registration decisions.
 
 ## Review map
 
@@ -53,9 +57,9 @@ These are recommendations for review. No choice below has been enacted. The firs
 | 4 | Combine Phase 1 and verified FFA reporting for launch? | Next.js, TypeScript, PostgreSQL, Prisma, Tailwind, Zod. Include Better Auth with Discord when verified FFA reporting launches. Managed regional hosting with scheduled execution. | FFA at launch brings forward account security, moderation, recovery and testing. Confirm budget, residency, uptime needs and approximate roster size. |
 | 5 | Who may appear and who administers membership? | Public player stats require opt-in, verified ownership and a dated staff roster. No public Discord mapping. Confirm age policy, territories served, privacy contact and deletion handling. | An opt-out directory, youth audience or public opponents need a separate privacy decision before collection. |
 | 6 | Who can review, appeal, recover and grant access? | Name two trusted custodians, separate staff scopes and an independent second reviewer for records. Staff use strong step-up authentication. | If only one reviewer is available, hold record awards or label them provisional. No automatic promotion. |
-| 7 | Which FFA competition rules and rewards matter? | Use official Ranked FFA Elo where observed. Approve event scoring, activity thresholds, late-result windows and corrections. | Complete official Elo history and finishing positions cannot be assumed. |
+| 7 | Which FFA competition rules and rewards matter? | Use observed official Elo for each ladder independently. Approve event scoring, activity thresholds, late-result windows and corrections. | Complete official Elo history and finishing positions cannot be assumed. |
 | 8 | Which runs and competitions are eligible? | One category first. Agree map, patch, timer, proof hosts, adjudication, team rules and appeal window. Cosmetic rewards only. | Unsupported evidence or insufficient staff keeps that category closed. Bounties mean capped achievement points for breaking records. |
 | 9 | Which Discord channels, notification policies and roles are approved? | Invite link first, then approved announcements, opt-in notices and isolated cosmetic roles including speedrun rewards. Approve channel and role IDs and hierarchy. | Without safe role separation keep awards on-site temporarily and mark Discord roles as blocked. |
-| 10 | Which brand, accessibility and cost targets? | Graphite, warm yellow, compact data tables, WCAG 2.2 AA. Confirm rights to any supplied crest, house colours, launch language and cost ceiling. | Change tokens and priorities before visual implementation. |
+| 10 | Which brand, accessibility and cost targets? | Supplied LUX crest, obsidian, antique gold, compact data tables, WCAG 2.2 AA. Confirm rights to any supplied crest, house colours, launch language and cost ceiling. | Change tokens and priorities before visual implementation. |
 
 The retention periods, operating targets, limits and scoring constants throughout are proposals. They need validation against observed volume, provider terms, budget and the community's decisions. No accounts, key applications, external messages, deployments or application files are part of this review.

@@ -22,26 +22,45 @@ A visual audit of the four gated sites remains incomplete. If screenshots become
 
 ## LUX identity
 
-Use the rhythm of a printed results sheet. A small typographic LUX wordmark, one narrow yellow rule, an explicit reporting period and aligned result columns should identify the site even without a logo. Place the most consequential number beside the quantity it summarises. Keep descriptive prose on the join, news and rules pages. On the overview the first screen should already show results.
+The supplied compass and wordmark sit over an original North Atlantic chart. Match thumbnails, player banners and event artwork use the same geographic vocabulary. The coastline outlines come from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), a public-domain dataset. They illustrate geography only. Routes and markers are decorative. Avoid presenting them as evidence of a match or player location.
+
+Use small individual shields beside player names in standings, bylines and match reports. Retain names as text. Use fine rules and aligned columns to separate results, with gold reserved for the club, actions, active controls and achievements. Prefer dated posts and upcoming games to general claims about the community. The local preview uses fictional players, posts, artwork for player identities and a draft leader welcome. Seek member approval for attribution and replace placeholders before launch. Verify the supplied growth claim before publishing.
 
 | Token group | Proposed values and purpose |
 |---|---|
-| Surface | Graphite #101317 background, #191E24 navigation and table headers, #222A32 selected row. Flat fills and 1 px separators #343D47. Stronger #718096 boundary for essential inputs. |
-| Type and emphasis | #F1F4F6 primary, #AFBAC6 secondary, #FFD45C active destination, record line or primary action with dark ink. #69D6AC for positive and #FF9292 for negative, paired with words, signs or symbols. Use #93C6FF focus outline. |
-| Typography | System sans initially, tabular lining numerals for every quantitative column, system mono for IDs and times only. 26/32 px page title, 18/24 section, 14/20 data, 16/24 reading and inputs, 12/16 supplementary labels. Weight 600 for headings and key values. Sentence case except LUX and standard acronyms. |
-| Geometry | 4 px base. 8–12 px cell padding, 16–24 px section gaps, 24–32 px desktop gutters, 12–16 px mobile gutters. 0–4 px radius, no routine shadows, gradients or decorative motion. 52 px masthead. Maximum working width 1320 px. |
+| Surface | Obsidian #0B0A08, surface #141310, selected controls #42361C, 1 px separators #332F26. |
+| Type and emphasis | Ivory #F2EDE0, secondary #B4AD9E, gold #DBB664, pale gold #F3DC9A. Pair positive #87C79D and negative #E7988B with labels or signs. Focus outline #FFF3D2. |
+| Typography | Locally hosted Marcellus for titles and ranks, Inter with tabular numerals for controls and results. Use 36 px desktop headings, 14 px data and a 12 px minimum for labels. Keep the bundled OFL licences. |
+| Geometry | 4 px base. 8–12 px cell padding, 16–24 px section gaps, 24–32 px desktop gutters, 12–16 px mobile gutters. 0–4 px radius, no routine shadows, gradients or decorative motion. 72 px desktop masthead and 64 px on phones. Maximum working width 1240 px. |
 | Tables | 36–40 px desktop rows, 48 px touch rows, left-aligned identity, right-aligned numbers with matching heading alignment. Rank has fixed width, show ties. Stable decimals and units. Hover, keyboard focus and selection are distinct. |
 | Charts | One quantitative axis per unit, sparse grid, direct labels and keyboard/touch equivalents to hover. Gaps break lines. Zero baseline for bars. Use one highlighted series and one dashed comparator. A table and short textual takeaway accompany the chart. |
 
 ### Navigation and page plans
 
-Desktop uses LUX as the overview link with Rankings, Players, Records, Events, Clan and a visible search field. Clan contains history, news and Join. Keep Join easy to find while recruitment is open. Place private progress and settings under the account menu. Only show destinations with live content. On phones use a wordmark, search and menu, with the current section visible under the masthead. Preserve filters, period and page in the URL. Returning from a profile restores the board position.
+The wireframe combines related tasks into 12 documents. Secondary navigation opens a section in place where possible. Keep the selected mode, player pair, period and event visible when moving between related views.
+
+| Destination | Contents |
+|---|---|
+| Home | Clan identity, stats, competitive highlights and recruitment |
+| Overview | Summary, trends, match history, historical totals |
+| Rankings | Searchable roster, sortable standings, improvement and seasons |
+| Profile and Compare | One document per task. Include rivalries directly below the comparison |
+| Records | Clan records, speedruns, submission, Hall of Fame and bounties |
+| Events | Agenda alongside the calendar, selected event, registration, results and clan fixtures |
+| Clan | News, history, polls and suggestions |
+| Join | Requirements, fair play, FAQ, application and status |
+| Member preview | Quests, achievements, rewards, privacy and notifications |
+| Staff preview | Decisions, roster, publishing and operational status. Enforce independent permissions for each action at launch |
+| Feature review | Local design tool only |
+
+Use Home, Overview, Rankings, Records, Events, Clan News, search and Join LUX. Group players and comparisons under Rankings. Keep a news link in the footer too. On phones retain the crest, search, Join and a menu. Preserve mode, period and comparison pair in the URL. Leave member, staff and design review previews available in the local footer. Omit prototype tools entirely from production and enforce server permissions before rendering member or staff data.
 
 | Page | Desktop reading order | Narrow screen |
 |---|---|---|
+| Home | Crest and identity, Discord and Learn More actions, dated stats, next event, member posts, monthly leaders and recent wins, recruitment. | Group four stats into two rows. Stack event, news, leaders and results. |
 | Overview | Title, UTC scope and freshness. Lead with FFA wins, distinct lobbies, decided entries and member win rate once verified. Label team totals separately. Main column around two thirds for daily trend and recent games. Right column for standing, next event and a dated record. | Scope → totals → recent results → trend → next activity. Avoid a large hero. If only day-level data exists, use a date-by-date ledger instead of invented matches. |
-| Rankings | Public FFA and Ranked FFA views, eligibility link and period controls, then full-width table. Rank, player, selected metric, decided, wins, rate and change. Default sort explicit. Personal rank anchor only for eligible signed-in users. | Keep rank, name, metric and sample. Expand row for secondary values. Put uncommon filters in a labelled sheet with Apply and Reset. |
-| Directory and profile | Search and roster status in a list. Profile leads with name, mode, compare, official rating source and played count. Trend above recent games, separate personal bests and achievements. | Identity and mode first, then metric line and match list. Chart can collapse to its takeaway. Show privacy and unranked states without an empty graph. |
+| Rankings | Public FFA by default, plus Ranked FFA, 1v1 and 2v2 views, eligibility link and period controls, then full-width table. Rank, player, selected metric, decided, wins, rate and change. Default sort explicit. Personal rank anchor only for eligible signed-in users. | Keep rank, name, metric and sample. Stack secondary values below the ranked metric. Put uncommon filters in a labelled sheet with Apply and Reset. |
+| Directory and profile | Search inside the standings. A player's shield, name, role and join month precede the filters, totals, win trend, results by map and recent games. Distinguish ranked ratings and personal bests. | Identity and mode first, then metric line and match list. Keep every graph's data table accessible. |
 | Comparison | Two aligned columns sharing period, mode, denominator and units. Show shared FFA lobbies and each player’s wins. Label outcomes with unknown relative placing. | One row per metric with two aligned values and persistent short player labels. Avoid swapping between separate pages or radar charts. |
 | Records and speedruns | Category and rule version, current holder and time, submit action, precise times table, history and evidence detail. Separate curated Hall of Fame timeline. | Time and player first. Expand for settings, reviewer verdict and proof. Submission is a dedicated form with an evidence checklist. |
 | Events and rivalries | Agenda grouped by date, optional calendar. Fixture page shows status, scheduled time, opponent, format and registration or result. Brackets only for formats that need them. | Chronological agenda, local time with timezone, one active action. Provide round-by-round lists equivalent to any bracket. |

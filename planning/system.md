@@ -115,7 +115,7 @@ Prefer page navigation for primary reads. This is the proposed route catalogue, 
 |---|---|
 | GET /clan/summary, /clan/games, /records | Approved periods, bounded results, recent sessions when supported, published records only |
 | GET /players, /players/{id}, /players/{id}/games | Local visible search, profile projection, cursor history. Limit searchable fields. |
-| GET /leaderboards/{metric}, /compare | Allowlisted metric, scope, mode and period. Only FFA supports ranked queries. Two visible players maximum for comparison. |
+| GET /leaderboards/{metric}, /compare | Allowlisted metric, scope, mode and period. Ranked queries select one ladder from FFA, 1v1 or 2v2. Two visible players maximum for comparison. |
 | GET /events, /events/{id}, /runs, /seasons/{id}/standings, /news | Published versions, category and event filters. No pending proof URLs. |
 | GET /hall-of-fame, /speedrun-contests/{id}, /clans/{id}/fixtures, /bounties | Published honours, adjudicated standings, reviewed opponent history and current record targets |
 | GET /me/rivalries, POST /me/rivalries, PATCH /me/rivalries/{id} | Private invite, accept, decline and end. Enforce recipient, consent and cooldown. Use /compare for authorised head-to-head statistics. |

@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-  <title>Speedruns · LUX wireframe</title>
+  <title>Clan overview · LUX wireframe</title>
+  <meta name="description" content="Clan overview · LUX OpenFront clan. Offline preview with sample results, events and player profiles.">
+  <link rel="icon" type="image/png" href="assets/lux.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="visuals.js"></script>
   <script defer src="sample.js"></script>
@@ -12,20 +14,26 @@
   <script defer src="competition.js"></script>
   <script defer src="community.js"></script>
   <script defer src="review.js"></script>
+  <script defer src="home.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body data-page="speedruns">
+<body data-page="overview">
   <a class="skip" href="#content">Skip to content</a>
   <header><div class="wrap mast" id="mast"></div></header>
   <main class="wrap" id="content" tabindex="-1"></main>
   <footer class="wrap">
-    <span>LUX &nbsp; / &nbsp; OpenFront clan</span>
-    <nav aria-label="Prototype tools">
-      <a href="progress.html">My progress</a>
-      <a href="staff.html">Staff preview</a>
-      <a href="review.html">Review features</a>
-      <button data-action="about">About this wireframe</button>
-    </nav>
+    <div>Unofficial LUX clan site · Independent of OpenFront
+      <nav aria-label="Clan links"><a href="clan.html">News</a><a href="clan.html#heritage">Clan history</a><button data-action="privacy">Privacy &amp; credits</button></nav>
+    </div>
+    <details class="for-review">
+      <summary>Preview tools</summary>
+      <nav aria-label="Prototype tools">
+        <a href="progress.html">Member preview</a>
+        <a href="staff.html">Staff preview</a>
+        <a href="review.html">Review features</a>
+        <button data-action="about">About this preview</button>
+      </nav>
+    </details>
   </footer>
   <dialog id="modal" aria-labelledby="dialog-title"></dialog>
   <div role="status" id="notice"></div>
