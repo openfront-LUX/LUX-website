@@ -1,5 +1,5 @@
 {
-  "name": "lux",
+  "name": "lux-website",
   "private": true,
   "scripts": {
     "dev": "next dev",
