@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-obsidian: #0B0A08;
+  --color-surface: #141310;
+  --color-header: #100F0C;
+  --color-control: #201E19;
+  --color-selected: #42361C;
+  --color-hover: #241F15;
+  --color-separator: #332F26;
+  --color-control-border: #433C2B;
+  --color-ivory: #F2EDE0;
+  --color-secondary: #B4AD9E;
+  --color-gold: #DBB664;
+  --color-pale-gold: #F3DC9A;
+  --color-positive: #87C79D;
+  --color-negative: #E7988B;
+  --color-focus: #FFF3D2;
+
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-sans: var(--font-inter), "Segoe UI", Arial, sans-serif;
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lux: 4px;
+
+  --container-shell: 1240px;
+}
+
+.lux-hero-glow {
+  background: radial-gradient(
+    circle closest-side at 50% 44%,
+    rgba(219, 182, 100, 0.24) 0%,
+    rgba(219, 182, 100, 0.11) 42%,
+    rgba(219, 182, 100, 0.03) 74%,
+    transparent 100%
+  );
+}
+
+.lux-hero-logo {
+  clip-path: inset(0 1%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lux-hero-logo {
+    animation: lux-hero-bob 6.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .lux-hero-glow {
+    animation: lux-hero-pulse 6.5s ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+}
+
+@keyframes lux-hero-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes lux-hero-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
