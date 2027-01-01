@@ -16,6 +16,8 @@
   --color-pale-gold: #F3DC9A;
   --color-positive: #87C79D;
   --color-negative: #E7988B;
+  --color-silver: #BFC3C7;
+  --color-bronze: #B0784A;
   --color-focus: #FFF3D2;
 
   --font-display: var(--font-marcellus), Georgia, serif;
@@ -76,3 +78,47 @@
     transform: scale(1.04);
   }
 }
+
+.lux-overview-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "totals"
+    "center"
+    "discord"
+    "nights"
+    "links";
+}
+
+@media (min-width: 768px) {
+  .lux-overview-grid {
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+    grid-template-areas:
+      "discord head"
+      "nights center"
+      "totals center"
+      "totals links";
+  }
+}
+
+@media (min-width: 1100px) {
+  .lux-overview-grid {
+    grid-template-columns: 260px minmax(0, 1fr) 200px;
+    align-items: start;
+    grid-template-areas:
+      "discord head links"
+      "nights center links"
+      "totals center links"
+      "totals center .";
+  }
+}
+
+.lux-area-head { grid-area: head; min-width: 0; }
+.lux-area-center { grid-area: center; min-width: 0; }
+.lux-area-discord { grid-area: discord; min-width: 0; }
+.lux-area-nights { grid-area: nights; min-width: 0; }
+.lux-area-totals { grid-area: totals; min-width: 0; }
+.lux-area-links { grid-area: links; min-width: 0; }

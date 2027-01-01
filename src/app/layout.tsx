@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { PlayerQuickViewDrawer } from "@/components/shared/PlayerQuickViewDrawer";
 import "./globals.css";
 
 const inter = localFont({
@@ -49,6 +51,9 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <Suspense fallback={null}>
+          <PlayerQuickViewDrawer />
+        </Suspense>
       </body>
     </html>
   );
