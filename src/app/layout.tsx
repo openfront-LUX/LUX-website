@@ -21,6 +21,19 @@ const marcellus = localFont({
 });
 
 export const metadata: Metadata = {
+  openGraph: {
+    title: "[LUX] — Official OpenFront Clan",
+    description: "Official [LUX] clan hub — live stats, roster rankings, hall of records, clan wars, and recruitment.",
+    siteName: "[LUX] Clan",
+    images: [{ url: "/images/lux.png", width: 512, height: 512, alt: "[LUX] Clan Crest" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "[LUX] — Official OpenFront Clan",
+    description: "Official [LUX] clan hub — live stats, roster rankings, hall of records, clan wars, and recruitment.",
+    images: ["/images/lux.png"],
+  },
   title: {
     default: "LUX · OpenFront Clan",
     template: "%s · LUX",
