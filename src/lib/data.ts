@@ -34,7 +34,50 @@ export async function getGames(q: GamesQuery): Promise<ApiResponse<Page<GameSumm
 }
 
 export const getClanTotals = async (): Promise<ApiResponse<ClanTotals>> => wrap(M.CLAN_TOTALS);
-export const getDiscordWidget = async (): Promise<ApiResponse<DiscordWidget>> => wrap(M.DISCORD_WIDGET);
+export async function getDiscordWidget(): Promise<ApiResponse<DiscordWidget>> {
+  try {
+    const res = await fetch("https://discord.com/api/guilds/1511745650717622403/widget.json", {
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) throw new Error(`Discord widget HTTP ${res.status}`);
+    const raw = (await res.json()) as {
+      presence_count?: number;
+      instant_invite?: string | null;
+      channels?: { id: string; name: string }[];
+      members?: { channel_id?: string }[];
+    };
+
+    const connectedByChannel = new Map<string, number>();
+    for (const m of raw.members ?? []) {
+      if (m.channel_id) {
+        connectedByChannel.set(m.channel_id, (connectedByChannel.get(m.channel_id) ?? 0) + 1);
+      }
+    }
+
+    const channels: DiscordWidget["channels"] =
+      raw.channels && raw.channels.length > 0
+        ? raw.channels.slice(0, 6).map((ch) => ({
+            id: ch.id,
+            name: ch.name,
+            kind: "voice" as const,
+            connected: connectedByChannel.get(ch.id) ?? 0,
+          }))
+        : M.DISCORD_WIDGET.channels;
+
+    return {
+      data: {
+        onlineCount: typeof raw.presence_count === "number" ? raw.presence_count : M.DISCORD_WIDGET.onlineCount,
+        channels,
+        inviteUrl: raw.instant_invite || "https://discord.gg/luxclan",
+      },
+      lastUpdated: new Date().toISOString(),
+      isStale: false,
+      source: "live",
+    };
+  } catch {
+    return wrap(M.DISCORD_WIDGET, true);
+  }
+}
 export const getHighlights = async (): Promise<ApiResponse<Highlight[]>> => wrap(M.HIGHLIGHTS);
 export const getLinks = async (): Promise<ApiResponse<ExternalLink[]>> => wrap(M.EXTERNAL_LINKS);
 export const getRecruitment = async (): Promise<ApiResponse<Recruitment>> => wrap(M.RECRUITMENT);

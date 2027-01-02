@@ -1,3 +1,4 @@
+export const revalidate = 60;
 import { Suspense } from "react";
 import Link from "next/link";
 import { DataStatus } from "@/components/shared/DataStatus";
