@@ -127,3 +127,31 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
 }
+
+::selection {
+  background-color: #42361c;
+  color: #f3dc9a;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #332f26 #0b0a08;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0b0a08;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #332f26;
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #dbb664;
+}

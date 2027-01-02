@@ -50,6 +50,7 @@ export function SiteHeader() {
         event.key === "/" &&
         !searchOpen &&
         !mobileMenuOpen &&
+        !new URLSearchParams(window.location.search).has("player") &&
         !(event.target instanceof HTMLInputElement) &&
         !(event.target instanceof HTMLTextAreaElement) &&
         !(event.target instanceof HTMLSelectElement)
