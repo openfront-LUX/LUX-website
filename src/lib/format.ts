@@ -1,4 +1,4 @@
-import type { ClanEvent, GameMode, Region } from "./types";
+import type { ClanEvent, GameMode, Region, SpeedrunCategory } from "./types";
 
 const MODE_LABELS: Record<GameMode, string> = {
   "1v1_ranked": "1v1",
@@ -134,4 +134,18 @@ export function isValidGameMode(value: string | undefined): value is GameMode {
     value === "ffa" ||
     value === "team"
   );
+}
+
+export function formatMilliseconds(ms: number | null): string {
+  if (ms === null || !Number.isFinite(ms) || ms < 0) return "—";
+  const totalTenths = Math.round(ms / 100);
+  const tenths = totalTenths % 10;
+  const totalSeconds = Math.floor(totalTenths / 10);
+  const secs = totalSeconds % 60;
+  const mins = Math.floor(totalSeconds / 60);
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${tenths}`;
+}
+
+export function formatSpeedrunCategory(category: SpeedrunCategory): string {
+  return category === "any_solo" ? "Any% Solo" : "Team Blitz";
 }

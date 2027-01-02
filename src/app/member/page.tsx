@@ -1,7 +1,10 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import * as M from "@/data/mockMember";
+import { QuestsPanel } from "@/components/member/QuestsPanel";
+import { getQuests } from "@/lib/data";
+import type { Quest } from "@/lib/types";
 
 const TABS = [
   { key: "analytics", label: "Member Analytics" },
@@ -9,13 +12,31 @@ const TABS = [
   { key: "stats", label: "LUX Stats" },
   { key: "speedruns", label: "Speedruns" },
   { key: "hall", label: "Hall of Fame" },
+  { key: "quests", label: "Quests" },
 ] as const;
 
 type TabKey = (typeof TABS)[number]["key"];
 
 export default function MemberPage() {
   const [activeTab, setActiveTab] = useState<TabKey>("analytics");
+  const [quests, setQuests] = useState<readonly Quest[]>([]);
   const tabListRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    getQuests("preview-member")
+      .then((res) => {
+        if (isMounted) {
+          setQuests(res.data);
+        }
+      })
+      .catch(() => {
+        // preserve current state on error
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const goToTab = (key: TabKey) => {
     setActiveTab(key);
@@ -116,6 +137,7 @@ export default function MemberPage() {
           {activeTab === "stats" && <StatsPanel />}
           {activeTab === "speedruns" && <SpeedrunsPanel />}
           {activeTab === "hall" && <HallOfFamePanel />}
+          {activeTab === "quests" && <QuestsPanel quests={quests} />}
         </div>
       </section>
     </div>
