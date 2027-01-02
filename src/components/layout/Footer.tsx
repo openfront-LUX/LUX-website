@@ -13,7 +13,7 @@ export function Footer() {
       <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
         <div className="flex flex-col gap-1">
           <p className="m-0 text-[12px] text-secondary">
-            Unofficial LUX clan site · Independent of OpenFront
+            Official LUX clan site · Independent of OpenFront
           </p>
           <nav
             aria-label="Footer navigation"
