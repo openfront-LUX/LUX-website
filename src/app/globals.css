@@ -122,3 +122,8 @@
 .lux-area-nights { grid-area: nights; min-width: 0; }
 .lux-area-totals { grid-area: totals; min-width: 0; }
 .lux-area-links { grid-area: links; min-width: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
