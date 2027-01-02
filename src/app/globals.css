@@ -96,10 +96,11 @@
   .lux-overview-grid {
     grid-template-columns: 260px minmax(0, 1fr);
     align-items: start;
+    grid-template-rows: auto auto auto 1fr;
     grid-template-areas:
       "discord head"
+      "discord center"
       "nights center"
-      "totals center"
       "totals links";
   }
 }
@@ -108,10 +109,11 @@
   .lux-overview-grid {
     grid-template-columns: 260px minmax(0, 1fr) 200px;
     align-items: start;
+    grid-template-rows: auto auto auto 1fr;
     grid-template-areas:
       "discord head links"
+      "discord center links"
       "nights center links"
-      "totals center links"
       "totals center .";
   }
 }
