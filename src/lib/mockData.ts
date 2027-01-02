@@ -62,7 +62,7 @@ export const DISCORD_WIDGET: DiscordWidget = {
     { id: "ch-vc-create", name: "VC CREATION", kind: "voice", connected: 3 },
     { id: "ch-vc-public", name: "PUBLIC VC", kind: "voice", connected: 15 },
   ],
-  inviteUrl: "#discord-invite",
+  inviteUrl: "https://discord.gg",
 };
 
 export const HIGHLIGHTS: Highlight[] = [
@@ -72,7 +72,53 @@ export const HIGHLIGHTS: Highlight[] = [
 ];
 
 // Intentionally empty — real external URLs are added when supplied.
-export const EXTERNAL_LINKS: ExternalLink[] = [];
+export const EXTERNAL_LINKS: ExternalLink[] = [
+  {
+    "label": "OpenFront Tools",
+    "url": "https://openfront-tools.frozenpenguin.media",
+    "description": "Replays & classic versions"
+  },
+  {
+    "label": "OF Stats",
+    "url": "https://ofstats.io",
+    "description": "Live stats & ranked data"
+  },
+  {
+    "label": "Trackerfront",
+    "url": "https://trackerfront.com",
+    "description": "Match & player tracker"
+  },
+  {
+    "label": "Main Test",
+    "url": "https://main.openfront.dev",
+    "description": "Main test server"
+  },
+  {
+    "label": "Nightly",
+    "url": "https://nightly.openfront.dev",
+    "description": "Latest nightly build"
+  },
+  {
+    "label": "Patterns",
+    "url": "https://aotumuri.github.io/openfront-utility/",
+    "description": "Territory pattern editor"
+  },
+  {
+    "label": "Future",
+    "url": "https://minhkarl.github.io",
+    "description": "Community tools & previews"
+  },
+  {
+    "label": "Atlas",
+    "url": "https://www.openfront-atlas.xyz/",
+    "description": "Interactive map intelligence"
+  },
+  {
+    "label": "LUX Store",
+    "url": "https://openfront.io/#modal=store&affiliateCode=Lux",
+    "description": "Buy LUX skins and flags!"
+  }
+];
 
 export const RECRUITMENT: Recruitment = {
   open: true,

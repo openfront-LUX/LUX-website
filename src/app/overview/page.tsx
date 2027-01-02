@@ -210,29 +210,43 @@ export default async function OverviewPage() {
       {/* Useful Links */}
       <section
         aria-labelledby="links-heading"
-        className="lux-area-links flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4"
+        className="lux-area-links rounded-[4px] border border-[#332F26] bg-[#141310]"
       >
-        <h2 id="links-heading" className="text-sm font-semibold tracking-wider text-zinc-200 uppercase">
-          Useful Links
-        </h2>
+        <div className="border-b border-[#332F26] px-4 py-3.5">
+          <h2 id="links-heading" className="text-[12px] font-semibold tracking-wider text-[#DBB664] uppercase">
+            Useful Links
+          </h2>
+        </div>
         {links.length > 0 ? (
-          <ul className="flex flex-col gap-2">
+          <ul className="divide-y divide-[#332F26]">
             {links.map((link) => (
               <li key={link.url}>
                 <a
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block rounded-lg border border-white/5 bg-black/30 px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-[#d4af37]/50 hover:text-white"
+                  className="group block px-4 py-3 transition-colors hover:bg-[#241F15] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FFF3D2]"
                 >
-                  {link.label}
+                  <div className="flex items-center gap-1.5 text-[14px] font-medium text-[#F2EDE0] group-hover:text-[#DBB664]">
+                    <span>{link.label}</span>
+                    <span aria-hidden="true" className="text-[12px] text-[#B4AD9E] group-hover:text-[#DBB664]">
+                      ↗
+                    </span>
+                  </div>
+                  {link.description && (
+                    <p className="mt-0.5 text-[12px] leading-snug text-[#B4AD9E]">
+                      {link.description}
+                    </p>
+                  )}
                 </a>
               </li>
             ))}
           </ul>
         ) : (
-          <div className="flex min-h-[100px] items-center justify-center rounded-lg border border-dashed border-white/15 px-3 py-6 text-center text-xs text-zinc-400">
-            Links coming soon
+          <div className="p-4">
+            <div className="flex min-h-[100px] items-center justify-center rounded-[4px] border border-dashed border-[#332F26] px-3 py-6 text-center text-xs text-[#B4AD9E]">
+              Links coming soon
+            </div>
           </div>
         )}
       </section>
