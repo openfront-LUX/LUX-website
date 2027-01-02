@@ -1,3 +1,10 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Clan Overview | [LUX]",
+  description: "Live [LUX] clan totals, Discord voice activity, upcoming game nights, and community tools.",
+};
+
 export const revalidate = 60;
 import { Suspense } from "react";
 import Link from "next/link";
@@ -76,17 +83,24 @@ export default async function OverviewPage() {
             {discord.channels.map((ch) => (
               <div
                 key={ch.id}
-                className="flex items-center justify-between rounded-lg border border-white/5 bg-black/30 px-3 py-2"
+                className="flex flex-col gap-1 rounded-lg border border-white/5 bg-black/30 px-3 py-2"
               >
-                <span className="flex items-center gap-2 font-semibold tracking-wide text-zinc-200 uppercase">
-                  <span className="text-zinc-500" aria-hidden="true">
-                    {ch.kind === "voice" ? "🔊" : "#"}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-2 font-semibold tracking-wide text-zinc-200 uppercase">
+                    <span className="text-zinc-500" aria-hidden="true">
+                      {ch.kind === "voice" ? "🔊" : "#"}
+                    </span>
+                    {ch.name}
                   </span>
-                  {ch.name}
-                </span>
-                <span className="font-medium text-zinc-400">
-                  {ch.connected !== undefined ? `${ch.connected} in VC` : ch.kind.toUpperCase()}
-                </span>
+                  <span className="font-medium text-zinc-400">
+                    {ch.connected !== undefined ? `${ch.connected} in VC` : ch.kind.toUpperCase()}
+                  </span>
+                </div>
+                {ch.members && ch.members.length > 0 && (
+                  <p className="m-0 pl-5 text-[11px] leading-snug text-[#B4AD9E]">
+                    {ch.members.join(", ")}
+                  </p>
+                )}
               </div>
             ))}
           </div>

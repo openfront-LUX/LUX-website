@@ -63,6 +63,7 @@ export interface DiscordWidget {
     name: string;
     kind: "text" | "voice";
     connected?: number;
+    members?: string[];
   }[];
   inviteUrl: string;
 }

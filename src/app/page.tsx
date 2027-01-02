@@ -1,3 +1,4 @@
+export const revalidate = 60;
 import { Suspense } from "react";
 import { ClanSidebar } from "@/components/home/ClanSidebar";
 import { GameFeed } from "@/components/home/GameFeed";

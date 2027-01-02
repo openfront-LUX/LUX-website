@@ -44,13 +44,15 @@ export async function getDiscordWidget(): Promise<ApiResponse<DiscordWidget>> {
       presence_count?: number;
       instant_invite?: string | null;
       channels?: { id: string; name: string }[];
-      members?: { channel_id?: string }[];
+      members?: { channel_id?: string; username?: string }[];
     };
 
-    const connectedByChannel = new Map<string, number>();
+    const membersByChannel = new Map<string, string[]>();
     for (const m of raw.members ?? []) {
       if (m.channel_id) {
-        connectedByChannel.set(m.channel_id, (connectedByChannel.get(m.channel_id) ?? 0) + 1);
+        const list = membersByChannel.get(m.channel_id) ?? [];
+        if (m.username) list.push(m.username);
+        membersByChannel.set(m.channel_id, list);
       }
     }
 
@@ -60,7 +62,8 @@ export async function getDiscordWidget(): Promise<ApiResponse<DiscordWidget>> {
             id: ch.id,
             name: ch.name,
             kind: "voice" as const,
-            connected: connectedByChannel.get(ch.id) ?? 0,
+            connected: (membersByChannel.get(ch.id) ?? []).length,
+            members: membersByChannel.get(ch.id) ?? [],
           }))
         : M.DISCORD_WIDGET.channels;
 
