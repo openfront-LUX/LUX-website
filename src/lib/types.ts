@@ -33,6 +33,8 @@ export interface GameSummary {
   player: PlayerRef;
   mode: GameMode;
   playerCount: number;
+  lobbySize?: number;
+  isRegistered?: boolean;
   scoreDelta: { kind: "elo" | "winScore"; value: number } | null;
   luxCount: number; // [LUX] ratio = luxCount / playerCount
   map: string;
@@ -96,11 +98,16 @@ export interface RosterRow {
   isActive: boolean;
   isRegistered: boolean;
   badges: { id: string; label: string; icon: string }[];
+  ofstatsRating?: number | null;
+  ofstatsDelta?: number;
+  gamesLast30d?: number;
+  lastGameAt?: string;
   ffa: StatDelta;
   team: StatDelta;
   oneVOne: StatDelta;
   twoVTwo: StatDelta;
   all: StatDelta;
+  speedruns?: StatDelta;
   speedrunBestMs: number | null;
 }
 export interface RosterQuery {

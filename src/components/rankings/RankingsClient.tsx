@@ -11,15 +11,18 @@ import type { RosterRow, Timeframe } from "@/lib/types";
 import {
   applyTimeframe,
   getRosterSummary,
+  isValidMode,
   isValidSortKey,
   isValidTimeframe,
   sortRosterRows,
   TIMEFRAME_DELTA_NOTE,
   TIMEFRAME_TABS,
+  MODE_TABS,
   type RosterSortKey,
+  type LeaderboardMode,
 } from "./rankingsModel";
 import { RankingsSummary } from "./RankingsSummary";
-import { ROSTER_COLUMNS } from "./rosterColumns";
+import { createRosterColumns } from "./rosterColumns";
 
 interface RankingsClientProps {
   initialRows: readonly RosterRow[];
@@ -34,12 +37,13 @@ export function RankingsClient({ initialRows }: RankingsClientProps) {
   const activeOnly = sp.get("active") === "1";
   const regOnly = sp.get("reg") === "1";
   const timeframe: Timeframe = isValidTimeframe(sp.get("tf")) ? (sp.get("tf") as Timeframe) : "all";
-  const sort: RosterSortKey = isValidSortKey(sp.get("sort")) ? (sp.get("sort") as RosterSortKey) : "all";
+  const mode: LeaderboardMode = isValidMode(sp.get("mode")) ? (sp.get("mode") as LeaderboardMode) : "all";
+  const sort: RosterSortKey = isValidSortKey(sp.get("sort")) ? (sp.get("sort") as RosterSortKey) : "wins";
   const rawDir = sp.get("dir");
   const dir: SortDirection =
     rawDir === "asc" || rawDir === "desc"
       ? rawDir
-      : sort === "rank" || sort === "speedrun"
+      : sort === "rank"
         ? "asc"
         : "desc";
 
@@ -56,7 +60,7 @@ export function RankingsClient({ initialRows }: RankingsClientProps) {
   const handleSort = (colId: string) => {
     if (!isValidSortKey(colId)) return;
     if (sort === colId) updateParams({ sort: colId, dir: dir === "asc" ? "desc" : "asc" });
-    else updateParams({ sort: colId, dir: colId === "rank" || colId === "speedrun" ? "asc" : "desc" });
+    else updateParams({ sort: colId, dir: colId === "rank" ? "asc" : "desc" });
   };
 
   const summary = useMemo(() => getRosterSummary(initialRows), [initialRows]);
@@ -77,11 +81,13 @@ export function RankingsClient({ initialRows }: RankingsClientProps) {
         return true;
       })
       .map((r) => applyTimeframe(r, timeframe));
-    return sortRosterRows(filtered, sort, dir);
-  }, [initialRows, query, activeOnly, regOnly, timeframe, sort, dir]);
+    return sortRosterRows(filtered, sort, dir, mode);
+  }, [initialRows, query, activeOnly, regOnly, timeframe, sort, dir, mode]);
 
   const reset = () =>
-    updateParams({ q: null, active: null, reg: null, tf: null, sort: null, dir: null });
+    updateParams({ q: null, active: null, reg: null, tf: null, mode: null, sort: null, dir: null });
+
+  const columns = useMemo(() => createRosterColumns(mode), [mode]);
 
   return (
     <div className="space-y-8 md:space-y-12">
@@ -113,6 +119,13 @@ export function RankingsClient({ initialRows }: RankingsClientProps) {
             label="Registered only"
           />
           <Tabs
+            items={MODE_TABS}
+            value={mode}
+            onChange={(v) => updateParams({ mode: v === "all" ? null : v })}
+            ariaLabel="Roster mode"
+            size="sm"
+          />
+          <Tabs
             items={TIMEFRAME_TABS}
             value={timeframe}
             onChange={(v) => updateParams({ tf: v === "all" ? null : v })}
@@ -128,7 +141,7 @@ export function RankingsClient({ initialRows }: RankingsClientProps) {
 
         {rows.length > 0 ? (
           <DataTable
-            columns={ROSTER_COLUMNS}
+            columns={columns}
             rows={rows}
             rowKey={(r) => r.player.id}
             getRankAccent={(r) => r.rank}
